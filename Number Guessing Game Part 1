@@ -1,0 +1,27 @@
+from tkinter import *
+import random
+
+root = Tk()
+root.title("Number Guessing Game")
+root.geometry("300x200")
+
+num = random.randint(1, 100)
+
+def check():
+    guess = int(e.get())
+    if guess == num:
+        result.config(text="You Won!")
+    elif guess < num:
+        result.config(text="Too Low!")
+    else:
+        result.config(text="Too High!")
+
+Label(root, text="Guess Number (1-100)").pack()
+e = Entry(root)
+e.pack()
+
+Button(root, text="Check", command=check).pack()
+result = Label(root, text="")
+result.pack()
+
+root.mainloop()
